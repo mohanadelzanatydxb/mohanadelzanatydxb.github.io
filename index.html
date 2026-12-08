@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohanad El Zanaty</title>
 <meta name="claude:search" content="Personal website of a Dubai property consultant: key Dubai buying facts, filterable sale and rental listings, a purchase cost and rental yield calculator, client reviews and a consultation form that opens WhatsApp. Bilingual English and Arabic. Looks like a dark luxury brochure in charcoal and gold with serif capitals and a portrait card.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500;600&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -443,7 +447,7 @@ function card(u){
   <h3>${esc(u.bld)}</h3><div class="where">${esc(w[u.type])} · ${esc(an(u.area))}</div>
   <div class="spec"><span>${beds}</span><span>${w.bath(u.bath)}</span><span>${fmt(u.sqft)} ${w.sqft}</span>${pps}</div>
   <div class="hl" dir="ltr">${esc(u.hl)}</div>
-  <div class="acts"><a class="btn ghost" href="${esc(u.url)}">${w.photos}</a><a class="btn wa" href="https://wa.me/971557895526?text=${msg}">${w.ask}</a></div></div></article>`;
+  <div class="acts"><a class="btn ghost" href="${esc(u.url)}" target="_blank" rel="noopener">${w.photos}</a><a class="btn wa" href="https://wa.me/971557895526?text=${msg}" target="_blank" rel="noopener">${w.ask}</a></div></div></article>`;
 }
 function opts(el,arr){const v=el.selectedIndex;el.innerHTML=arr.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('');el.selectedIndex=v<0?0:v}
 function fillSelects(){
@@ -505,5 +509,6 @@ $('lang').addEventListener('click',()=>setLang(lang=='en'?'ar':'en'));
 reviews();setLang(lang);
 }
 </script>
+<script>document.querySelectorAll('a[href^="http"]').forEach(a=>{if(a.hostname!==location.hostname){a.target='_blank';a.rel='noopener'}})</script>
 </body>
 </html>
